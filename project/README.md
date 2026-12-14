@@ -37,6 +37,7 @@
     - Secondly the recurring subscriptions.
     - Lastly the one time expenses.
   - Each type of information is stored in its unique table (namely users, subscriptions and one_time_expenses) and is identified by using a unique id assigned to each user when they register for the first time.
+  - the app uses a local SQLite database that is intentionally excluded from the repository.
 
 ## Application Functionality
 - **User Registration and Login**
