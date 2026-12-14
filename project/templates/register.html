@@ -1,0 +1,27 @@
+<!--My implementation of register.html from Finance-->
+{% extends "layout.html" %}
+
+{% block title %}
+Register
+{% endblock %}
+
+{% block main %}
+<h1 class="text-center"><u>Register</u></h1>
+<form action="/register" method="post">
+        <div class="mb-3">
+            <label for="username">Enter Username</label>
+            <input id="username"autocomplete="off" autofocus class="form-control mx-auto w-auto" name="username" placeholder="Username" type="text" required>
+        </div>
+        <div class="mb-3">
+            <label for="password">Enter Password</label>
+            <input id="password" class="form-control mx-auto w-auto" name="password" placeholder="Password" type="password" required>
+        </div>
+        <div class="mb-3">
+            <label for="password2">Enter Password Confirmation</label>
+            <input id="password2" class="form-control mx-auto w-auto" name="confirmation" placeholder="Confirm password" type="password" required>
+        </div>
+        <div>
+        <button class="btn btn-green bg-dark" type="submit">Register</button>
+        </div>
+    </form>
+{% endblock %}

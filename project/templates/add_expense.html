@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+
+{% block title %}
+Add Expense
+{% endblock %}
+
+{% block main %}
+
+<form action="/expenses/add" method="post">
+    <div class="mb-3">
+        <label for="name">Expense Name</label>
+        <input class="form-control" id="name" name="name" placeholder="Expense Name" type="text" required>
+    </div>
+    <div class="mb-3">
+        <label for="category">Category</label>
+        <input class="form-control" id="category" name="category" placeholder="e.g. Food, Clothing,.." type="text" required>
+    </div>
+    <div>
+        <label for="amount">Cost</label>
+        <input class="form-control" id="amount" name="amount" placeholder="Cost" type="number" step="0.01" required>
+    </div>
+    <div class="mb-3">
+        <label for="date_spent">Date of Expense</label>
+        <input class="form-control" id="date_spent" name="date_spent" placeholder="Date of Expense" type="date" required>
+    </div>
+    <button class="btn btn-green bg-dark" type="submit">Add Expense</button>
+</form>
+
+{% endblock %}

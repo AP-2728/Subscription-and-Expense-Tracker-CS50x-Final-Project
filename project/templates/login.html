@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+<h1 class="text-center"><u>Login</u></h1>
+    <form action="/login" method="post">
+        <div class="mb-3">
+            <label for="username">Enter Registered Username</label>
+            <input id="username" autocomplete="off" autofocus class="form-control mx-auto w-auto" name="username" placeholder="Username" type="text" required>
+        </div>
+        <div class="mb-3">
+            <label for="password">Enter Password</label>
+            <input id="password" class="form-control mx-auto w-auto" name="password" placeholder="Password" type="password" required>
+        </div>
+        <button class="btn btn-green bg-dark" type="submit">Log In</button>
+    </form>
+{% endblock %}

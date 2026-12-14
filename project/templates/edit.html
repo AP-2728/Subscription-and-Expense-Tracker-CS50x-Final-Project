@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+
+{% block title %}
+Edit Subscription
+{% endblock %}
+
+{% block main %}
+
+<form action="/subscriptions/edit" method="post">
+    <input type="hidden" name="id" value="{{ id }}">
+    <div class="mb-3">
+        <label for="name">Subscription Name</label>
+        <input class="form-control" id="name" name="name" placeholder="Subscription Name" type="text" required value="{{ sub.name }}">
+    </div>
+    <div class="mb-3">
+        <label for="amount">Subscription Cost</label>
+        <input class="form-control" id="amount" name="amount" placeholder="$0.00" type="number" step="0.01" required value="{{ sub.amount }}">
+    </div>
+    <div>
+        <label for="frequency">Subscription Frequency</label>
+        <select class="form-control" id="frequency" name="frequency" required>
+            {% if sub.frequency == "Weekly" %}
+            <option selected>Weekly</option>
+            <option>Monthly</option>
+            <option>Yearly</option>
+            {% endif %}
+            {% if sub.frequency == "Monthly" %}
+            <option>Weekly</option>
+            <option selected>Monthly</option>
+            <option>Yearly</option>
+            {% endif %}
+            {% if sub.frequency == "Yearly" %}
+            <option>Weekly</option>
+            <option>Monthly</option>
+            <option selected>Yearly</option>
+            {% endif %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="start_date">Starting Date</label>
+        <input class="form-control" id="start_date" name="start_date" placeholder="Starting Date of Subscription" type="date" required value="{{ sub.start_date }}">
+    </div>
+    <button class="btn btn-green bg-dark" type="submit">Confirm</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Homepage
+{% endblock %}
+
+{% block main %}
+<section>
+    <h1 class="text-center"><u><b>Hub of Mywebsite</b></u></h1>
+</section>
+<br>
+<section>
+    <h2 class="text-start">Welcome to the main hub of my Final Project!</h2>
+</section>
+<br>
+<section>
+    <u><b><h3 id="greet" class="text-center"></h3></b></u>
+</section>
+<br>
+<section>
+    <h2><u>A few things about me:</u></h2>
+    <ul>
+    <li><h4 class="text-start">
+I am a first-year student at the University of Ioannina, studying Computer Science and Engineering.This website is part of my CS50 final project.
+    </h4></li>
+    <li><h4 class="text-start">
+        I decided to make this as my Final Project due to me always having my expenses unorganized.
+    </h4></li>
+    </ul>
+</section>
+<section>
+    <h2><u>Statistics Summary</u></h2>
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Spending Type</th>
+                    <th>Money Spent</th>
+                </tr>
+            </thead>
+            <tbody>
+                    {% for type in spendings %}
+                            <tr>
+                                <td>{{ type }}</td>
+                                <td>${{ spendings[type] }}</td>
+                            </tr>
+                    {% endfor %}
+            </tbody>
+        </table>
+</section>
+<script>
+    const username = "{{ username }}";
+    document.getElementById("greet").innerText = "⤟" + "Welcome back, " + username + " 👋" + "⤠";
+</script>
+{% endblock %}

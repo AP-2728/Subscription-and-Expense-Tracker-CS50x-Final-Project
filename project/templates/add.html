@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+
+{% block title %}
+Add Subscription
+{% endblock %}
+
+{% block main %}
+
+<form action="/subscriptions/add" method="post">
+    <div class="mb-3">
+        <label for="name">Subscription Name</label>
+        <input class="form-control" id="name" name="name" placeholder="Subscription Name" type="text" required>
+    </div>
+    <div class="mb-3">
+        <label for="amount">Subscription Cost</label>
+        <input class="form-control" id="amount" name="amount" placeholder="$0.00" type="number" step="0.01" required>
+    </div>
+    <div>
+        <label for="frequency">Subscription Frequency</label>
+        <select class="form-control" id="frequency" name="frequency" required>
+            <option>Weekly</option>
+            <option selected>Monthly</option>
+            <option>Yearly</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="start_date">Starting Date</label>
+        <input class="form-control" id="start_date" name="start_date" placeholder="Starting Date of Subscription" type="date" required>
+    </div>
+    <button class="btn btn-green bg-dark" type="submit">Add Subscription</button>
+</form>
+
+{% endblock %}

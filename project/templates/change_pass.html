@@ -1,0 +1,24 @@
+<!--Taken from my implementation of Finance-->
+{% extends "layout.html" %}
+
+{% block title %}
+{% endblock %}
+
+{% block main %}
+<h1><u>Change Password</u></h1>
+    <form action="/change" method="post">
+        <div class="mb-3">
+            <label for="password">Password</label>
+            <input id="password" autocomplete="off" autofocus class="form-control mx-auto w-auto" name="password" placeholder="Password" type="password" required>
+        </div>
+        <div class="mb-3">
+            <label for="new_password">New Password</label>
+            <input id="new_password" class="form-control mx-auto w-auto" name="new_password" placeholder="New Password" type="password" required>
+        </div>
+        <div class="mb-3">
+            <label for="validation">New Password Confirmation</label>
+            <input id="validation" class="form-control mx-auto w-auto" name="validation" placeholder="Confirm New Password" type="password" required>
+        </div>
+        <button class="btn btn-primary bg-dark" type="submit">Change</button>
+    </form>
+{% endblock %}
